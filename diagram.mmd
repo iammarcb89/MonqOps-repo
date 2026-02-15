@@ -1,0 +1,8 @@
+flowchart LR
+    Dev[Dev Terminal] -->|git push| Repo[(GitHub Repo)]
+    Repo --> CI[GitHub Actions CI]
+    CI -->|lint| Repo
+    Server[Ubuntu Host] -->|systemctl| Service[webapp.service]
+    Service -->|binds| Port[0.0.0.0:8080]
+    Client[curl] -->|HTTP| Port
+    Service -->|logs| Journald[(journald)]

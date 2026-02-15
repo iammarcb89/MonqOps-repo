@@ -1,0 +1,27 @@
+[Unit]
+Description=WebApp HTTP Service (Python)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp
+EnvironmentFile=/etc/default/webapp
+ExecStart=/usr/bin/env python3 /opt/webapp/app.py --host ${HOST} --port ${PORT}
+Restart=on-failure
+RestartSec=2s
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadWritePaths=/opt/webapp
+AmbientCapabilities=
+CapabilityBoundingSet=
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
